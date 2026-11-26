@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小页同学的网页作品集</title>
+  <!-- 页面元信息放在 head 中，GitHub Pages 直接发布此 HTML 文件。 -->
   <meta name="description" content="小页同学的三个网页样品，包含个人作品集、校园活动页和新疆干果小店。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="小页同学的网页作品集">
   <meta property="og:description" content="三个可以点开体验的原生网页作品。">
-  <title>小页同学的网页作品集</title>
   <link rel="stylesheet" href="./showcase.css">
 </head>
 <body>
-  <a class="skip-link" href="#work">跳到作品</a>
+  <a class="skip-link" href="#main">跳到正文</a>
   <header class="wrap site-header">
-    <a class="brand" href="./index.html"><span class="brand-icon" aria-hidden="true"></span>小页同学</a>
-    <a class="header-link" href="#work">浏览作品</a>
+    <span class="brand"><span class="brand-icon" aria-hidden="true"></span>小页同学</span>
+    <nav aria-label="首页导航"><a class="header-link" href="#work">浏览作品</a></nav>
   </header>
-  <main class="wrap">
+  <main id="main" class="wrap" tabindex="-1">
     <section class="intro" aria-labelledby="heading">
       <h1 id="heading">网页作品集</h1>
       <p>这是我做的三个网页样品，分别用于介绍个人、介绍活动和展示商品。点开就能体验。</p>
