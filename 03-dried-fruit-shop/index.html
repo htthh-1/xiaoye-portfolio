@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="新疆干果小店的虚构网页样品，展示红枣、葡萄干和核桃仁。">
+  <title>新疆干果小店｜网页样品</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header wrap">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>果集小铺</a>
+    <nav aria-label="页面导航"><a href="#products">看商品</a><a href="#order">联系下单</a></nav>
+  </header>
+
+  <main class="wrap" id="main">
+    <!-- 首屏把店名和主要商品讲清楚。图片放在 assets 文件夹。 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">新疆干果小店</h1>
+        <p>一口红枣，一把葡萄干，再添几颗核桃。三种干果，平时当零嘴，也能带到办公室慢慢吃。</p>
+        <a class="button button-light" href="#products">看看有什么 <span aria-hidden="true">↓</span></a>
+      </div>
+      <img class="photo hero-photo" src="assets/hero.jpg" alt="陶碗里的红枣、葡萄干、核桃和杏干，生成示意图" width="627" height="627">
+    </section>
+
+    <!-- 每个 article 是一个商品。详情会读取卡片上的文字以及 data-detail、data-storage。 -->
+    <section id="products" class="catalog" aria-labelledby="products-title">
+      <div class="section-heading"><h2 id="products-title">干果货架</h2><p>价格和图片均为示意</p></div>
+      <div class="product-grid">
+        <article class="product" data-detail="外皮有细小褶皱，果肉偏糯。可以直接吃，也适合切片泡茶或和小米一起煮。" data-storage="开封后密封，放在阴凉干燥处。">
+          <img class="photo product-photo" src="assets/jujube.jpg" alt="一碗红枣，生成示意图" width="627" height="627">
+          <div class="product-info">
+            <h3>新疆红枣</h3>
+            <p class="spec">整颗带核 · 250 克</p>
+            <p class="price">¥26</p>
+            <button class="product-button" type="button" aria-label="查看新疆红枣详情" aria-haspopup="dialog" hidden>看详情 <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+        <article class="product" data-detail="颗粒柔软，带一点果酸。平时可以抓一把吃，也可以撒在酸奶或燕麦里。" data-storage="开封后扎紧袋口，避开潮湿和高温。">
+          <img class="photo product-photo" src="assets/raisin.jpg" alt="一碗青葡萄干，生成示意图" width="627" height="627">
+          <div class="product-info">
+            <h3>青葡萄干</h3>
+            <p class="spec">干燥果粒 · 180 克</p>
+            <p class="price">¥22</p>
+            <button class="product-button" type="button" aria-label="查看青葡萄干详情" aria-haspopup="dialog" hidden>看详情 <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+        <article class="product" data-detail="半仁为主，入口酥脆，适合搭配早餐或拌入沙拉。含有核桃，坚果过敏者请避开。" data-storage="开封后密封，放在阴凉处，建议尽快食用。">
+          <img class="photo product-photo" src="assets/walnut.jpg" alt="一碗核桃仁，生成示意图" width="627" height="627">
+          <div class="product-info">
+            <h3>原味核桃仁</h3>
+            <p class="spec">去壳半仁 · 200 克</p>
+            <p class="price">¥32</p>
+            <button class="product-button" type="button" aria-label="查看原味核桃仁详情" aria-haspopup="dialog" hidden>看详情 <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 替换成真实渠道时，同步改可见文字和链接地址。 -->
+    <section id="order" class="order" aria-labelledby="order-title">
+      <div><h2 id="order-title" tabindex="-1">联系下单</h2><p>咨询时请附上商品名、规格和数量。</p></div>
+      <div class="order-contact">
+        <p>示例邮箱 · 仅供展示</p>
+        <a href="mailto:orders@example.com">orders@example.com</a>
+      </div>
+    </section>
+
+    <!-- 三种商品共用同一个详情弹窗，打开前由脚本换入内容。 -->
+    <dialog id="product-dialog" aria-labelledby="detail-name">
+      <div class="detail-layout">
+        <div class="detail-visual"><img class="photo detail-photo" id="detail-photo" alt=""></div>
+        <div class="detail-copy">
+          <form class="detail-close" method="dialog">
+            <button aria-label="关闭商品详情" autofocus>关闭</button>
+          </form>
+          <h2 id="detail-name"></h2>
+          <p id="detail-spec" class="spec"></p>
+          <p id="detail-price" class="price"></p>
+          <p id="detail-description"></p>
+          <p class="detail-storage"><strong>保存方式</strong> <span id="detail-storage"></span></p>
+          <a href="#order-title" id="detail-order" class="button button-olive">前往联系区 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="wrap footer"><p>果集小铺 · 虚构小店样品</p><a href="../index.html">返回作品集</a></footer>
+</body>
+</html>

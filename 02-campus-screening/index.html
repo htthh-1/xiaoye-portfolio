@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="校园放映会活动页样品，包含时间地点、活动流程与往期回顾。">
+  <title>校园放映会｜活动页样品</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true"></span>放映社 <small>活动样品</small></a>
+      <nav aria-label="页面导航"><a href="#schedule">活动安排</a><a href="#highlights">往期精彩</a></nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 首屏在手机上先显示日期、场地与报名，再显示海报。 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">校园放映会</h1>
+          <p class="hero-intro">周六晚上，到礼堂看三部学生短片。片尾之后，留下来聊聊你喜欢的镜头。</p>
+          <dl class="event-facts">
+            <div><dt>时间</dt><dd><time datetime="2026-12-12T19:00:00+08:00">12 月 12 日（周六）19:00</time></dd></div>
+            <div><dt>地点</dt><dd>示例校区 · 学生活动中心礼堂</dd></div>
+          </dl>
+          <a class="button button-orange" href="#registration" data-register>报名参加 <span aria-hidden="true">↗</span></a>
+        </div>
+        <!-- 这些空元素是原创装饰图形，屏幕阅读器可以跳过。 -->
+        <div class="poster" aria-hidden="true">
+          <div class="poster-top"><span>放映社</span><span>十二月放映</span></div>
+          <div class="poster-frame">
+            <div class="poster-screen"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div></div>
+            <div class="seat-row"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="poster-bottom"><span>一晚三部短片</span><strong>12.12</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- 用有序列表展示按时间发生的事项。 -->
+      <section class="schedule" id="schedule" aria-labelledby="schedule-title">
+        <div class="section-intro">
+          <h2 id="schedule-title">活动安排</h2>
+          <p>18:40 开始入场，留出时间签到和找座位。</p>
+        </div>
+        <ol class="timeline">
+          <li><time datetime="18:40">18:40</time><div><h3>签到入场</h3><p>从礼堂正门进入，按现场指引就座。</p></div></li>
+          <li><time datetime="19:00">19:00</time><div><h3>短片放映</h3><p>连续观看三部校园短片，全程约 50 分钟。</p></div></li>
+          <li><time datetime="19:50">19:50</time><div><h3>映后交流</h3><p>自由分享观影感受，约 20:20 结束。</p></div></li>
+        </ol>
+      </section>
+
+      <!-- 往期卡片的图形是占位插画，内容为虚构。 -->
+      <section class="highlights" id="highlights" aria-labelledby="highlights-title">
+        <div class="section-heading"><h2 id="highlights-title">往期精彩</h2><p>示例活动回顾</p></div>
+        <div class="highlight-grid">
+          <article class="highlight">
+            <div class="highlight-art outdoor" aria-hidden="true">
+              <div class="outdoor-moon"></div><div class="outdoor-screen"></div><div class="outdoor-ground"></div>
+            </div>
+            <div class="highlight-caption"><h3>秋夜露天放映</h3><p>在草地上摆开椅子，重看片单里最受欢迎的三部短片。</p></div>
+          </article>
+          <article class="highlight">
+            <div class="highlight-art workshop" aria-hidden="true">
+              <div class="film-reel"></div><div class="film-tail"></div>
+            </div>
+            <div class="highlight-caption"><h3>短片幕后分享</h3><p>创作者带来分镜和花絮，聊一聊一个镜头是怎么拍出来的。</p></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 报名说明也可以通过普通锚点到达。 -->
+      <section class="registration" id="registration" aria-labelledby="register-title">
+        <div><h2 id="register-title">想来一起看片？</h2><p>这是活动页样品，当前报名入口仅供体验。</p></div>
+        <a class="button button-dark" href="#registration" data-register>体验报名 <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+
+    <dialog id="signup-dialog" aria-labelledby="signup-title" aria-describedby="signup-note">
+      <h2 id="signup-title">报名演示</h2>
+      <p id="signup-note">这是虚构活动。此入口可以预览报名提示，不收集个人信息，也不会提交报名。</p>
+      <form method="dialog"><button class="button button-dark" type="submit" autofocus>关闭</button></form>
+    </dialog>
+  </main>
+
+  <footer class="wrap footer"><p>放映社 · 虚构活动样品</p><a href="../index.html">返回作品集</a></footer>
+</body>
+</html>

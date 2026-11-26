@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="小页同学的网页作品集，展示个人、活动和小店网页样品。">
+  <title>小页同学 · 网页作品集</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header wrap">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>小页同学</a>
+    <nav aria-label="页面导航">
+      <a href="#about">关于</a><a href="#projects">作品</a><a href="#contact">联系</a>
+    </nav>
+    <button class="theme-button" id="theme-toggle" type="button" hidden>深色模式</button>
+  </header>
+
+  <main class="wrap" id="main">
+    <!-- 首屏：个人介绍在左，原创的电脑和手机版式示意在右。 -->
+    <section class="intro" id="about" aria-labelledby="intro-heading">
+      <div class="intro-copy">
+        <h1 id="intro-heading">网页设计<br>与前端开发</h1>
+        <p>你好，我是小页同学，一名学习前端开发的大学生。我做个人作品集、活动介绍和小店展示页。</p>
+        <a class="button" href="#projects">查看作品 <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-desktop">
+          <div class="window-bar"><span></span><span></span><span></span></div>
+          <div class="mock-content">
+            <div class="mock-copy"><strong>把想法<br>做成网页</strong><span></span><span></span></div>
+            <div class="mock-shape"></div>
+          </div>
+        </div>
+        <div class="hero-phone">
+          <div class="phone-notch"></div>
+          <div class="mock-shape"></div>
+          <div class="mock-copy"><strong>把想法<br>做成网页</strong><span></span><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 项目：第一张横跨两列，其余并列。移动端自动堆叠。 -->
+    <section class="projects" id="projects" aria-labelledby="projects-heading">
+      <div class="section-heading">
+        <h2 id="projects-heading">项目展示</h2>
+        <p>三个虚构的练习项目</p>
+      </div>
+      <div class="project-grid">
+        <article class="project featured">
+          <div class="project-art art-portfolio" aria-hidden="true">
+            <div class="portfolio-window">
+              <div class="window-bar"><span></span><span></span><span></span></div>
+              <div class="portfolio-cover">
+                <div><small>小页同学</small><b>个人作品集</b></div>
+                <div class="cover-shape"><i></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-copy">
+            <h3>个人作品集</h3>
+            <p>一页介绍自己、展示代表项目，让对方几秒内找到联系方式。</p>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project-art art-event" aria-hidden="true">
+            <div class="event-poster">
+              <span>周五晚 · 校园礼堂</span>
+              <b>校园<br>放映会</b>
+              <div class="event-moon"></div>
+            </div>
+          </div>
+          <div class="project-copy">
+            <h3>社团活动介绍页</h3>
+            <p>用一张海报讲清活动，再给出时间、地点和报名入口。</p>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project-art art-shop" aria-hidden="true">
+            <div class="shop-sheet">
+              <b>新疆干果小店</b>
+              <div class="shop-products">
+                <div><i></i><span>红枣</span></div>
+                <div><i></i><span>杏仁</span></div>
+                <div><i></i><span>葡萄干</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-copy">
+            <h3>小店商品展示页</h3>
+            <p>把商品、规格和下单方式写清楚，手机上也能轻松浏览。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 联系：邮箱是占位，换成客户自己的邮箱后才可实际收件。 -->
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <div>
+        <h2 id="contact-heading">聊聊你的网页</h2>
+        <p>可以先说说页面给谁看、想展示哪些内容。</p>
+      </div>
+      <div class="contact-email">
+        <span>示例邮箱</span>
+        <a href="mailto:hello@example.com">hello@example.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>小页同学的练习作品</p><a href="../index.html">返回作品集</a>
+  </footer>
+</body>
+</html>

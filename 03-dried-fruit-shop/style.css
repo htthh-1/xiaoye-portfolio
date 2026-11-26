@@ -1,0 +1,94 @@
+/* 1. 全页颜色、字体和宽度。 */
+:root {
+  --paper: #f8f5ee;
+  --ink: #283128;
+  --olive: #394737;
+  --soft: #575f51;
+  --line: #ddd8ca;
+  --warm: #ede4d2;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-underline-offset: 4px; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid #866334; outline-offset: 4px; }
+.wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+.skip-link { position: absolute; z-index: 3; top: 12px; left: 18px; padding: 8px 12px; background: var(--paper); }
+.skip-link:not(:focus) { clip-path: inset(50%); }
+
+/* 2. 页眉和首屏，宽屏左侧文字、右侧图片。 */
+.site-header { min-height: 77px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 750; text-decoration: none; }
+.brand-mark { width: 19px; height: 24px; background: var(--olive); border-radius: 80% 25% 80% 25%; transform: rotate(23deg); }
+nav { display: flex; gap: clamp(12px, 3vw, 30px); }
+nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--soft); text-decoration: none; }
+nav a:hover, .button:hover { text-decoration: underline; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 405px; overflow: hidden; border-radius: 12px; background: var(--olive); }
+.hero-copy { align-self: center; padding: clamp(26px, 5vw, 66px); color: var(--paper); }
+h1, h2 { font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif; font-weight: 750; line-height: 1.18; }
+h1 { font-size: clamp(41px, 4.75vw, 67px); }
+.hero-copy p { max-width: 24em; margin-top: 17px; color: #eeeadc; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 15px; min-height: 46px; padding: 7px 16px; border-radius: 5px; font-weight: 700; text-decoration: none; }
+.button-light { color: var(--ink); background: #ede5d1; margin-top: 24px; }
+.button-olive { color: var(--paper); background: var(--olive); margin-top: 18px; }
+
+/* 3. 图片保持自己的比例，超出容器的部分由 object-fit 裁掉。 */
+.photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-photo { aspect-ratio: 1; }
+
+/* 4. 商品卡片和联系区。商品按钮覆盖整张卡，键盘一样能打开。 */
+.catalog { padding-top: clamp(37px, 6vw, 76px); }
+.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 15px; margin-bottom: 21px; }
+h2 { font-size: clamp(29px, 3.8vw, 43px); }
+.section-heading p, .spec, .order p, .footer { color: var(--soft); }
+.product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 21px; }
+.product { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: #fffdf7; }
+.product:focus-within { outline: 3px solid #866334; outline-offset: 3px; }
+.product-photo { height: auto; aspect-ratio: 1; }
+.product-info { padding: 17px 20px 19px; }
+.product h3 { font-size: 22px; line-height: 1.3; }
+.spec { margin-top: 4px; }
+.price { margin-top: 7px; color: #793824; font-size: 25px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.product-button { min-height: 44px; margin-top: 3px; padding: 0; border: 0; background: transparent; color: var(--olive); font-weight: 650; text-align: left; cursor: pointer; }
+.product-button::after { content: ""; position: absolute; inset: 0; }
+.product:hover .product-button { text-decoration: underline; text-underline-offset: 4px; }
+.order { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: clamp(38px, 6vw, 74px); padding: clamp(23px, 5vw, 48px); background: var(--warm); border-radius: 8px; }
+.order p { margin-top: 7px; }
+.order-contact a { display: inline-block; padding-block: 8px; font-weight: 700; overflow-wrap: anywhere; }
+.footer { display: flex; justify-content: space-between; gap: 10px; padding-block: 23px; font-size: 14px; }
+
+/* 5. 原生详情弹窗，内容较高时可在弹窗内滚动。 */
+dialog { width: min(730px, calc(100% - 28px)); max-height: calc(100dvh - 28px); padding: 0; border: 0; border-radius: 10px; color: var(--ink); background: var(--paper); }
+dialog::backdrop { background: #1f281ed0; }
+.detail-layout { display: grid; grid-template-columns: .85fr 1.15fr; }
+.detail-visual { position: relative; min-height: 0; }
+.detail-photo { position: absolute; inset: 0; }
+.detail-copy { padding: 19px 22px 24px; }
+.detail-copy h2 { font-size: 30px; margin-top: 7px; }
+.detail-close { display: flex; justify-content: end; }
+.detail-close button { min-height: 44px; border: 1px solid var(--line); border-radius: 5px; background: transparent; padding: 5px 12px; color: var(--ink); cursor: pointer; }
+#detail-description { margin-top: 9px; }
+.detail-storage { margin-top: 11px; color: var(--soft); }
+
+/* 6. 手机首屏先看文字，商品改成横排的图文列表。 */
+@media (max-width: 740px) {
+  .wrap { width: calc(100% - 36px); }
+  .site-header { min-height: 64px; }
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero-copy { padding: 27px 21px; }
+  h1 { font-size: clamp(34px, 9.3vw, 52px); }
+  .hero-copy p { margin-top: 10px; }
+  .button-light { margin-top: 16px; }
+  .hero-photo { aspect-ratio: 1.48; object-position: center 52%; }
+  .product-grid { grid-template-columns: 1fr; gap: 13px; }
+  .product { display: grid; grid-template-columns: 1fr 1.1fr; }
+  .product-photo { height: 100%; aspect-ratio: auto; }
+  .product-info { padding: 13px 12px 11px; }
+  .product h3 { font-size: 19px; }
+  .spec { font-size: 14px; }
+  .price { font-size: 22px; }
+  .section-heading p { font-size: 14px; }
+  .detail-layout { grid-template-columns: 1fr; }
+  .detail-visual { aspect-ratio: 1.8; }
+}

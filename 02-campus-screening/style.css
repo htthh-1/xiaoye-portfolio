@@ -1,0 +1,101 @@
+/* 1. 全页颜色、字体和最大宽度。 */
+:root {
+  --night: #1a202b;
+  --paper: #f8f4ed;
+  --ink: #202631;
+  --muted: #5c5a57;
+  --orange: #ff845f;
+  --line: #ddd4c7;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+a { color: inherit; text-underline-offset: 4px; }
+button { font: inherit; }
+h1, h2, h3, p, dl, dd, ol { margin: 0; }
+.wrap { width: min(1120px, calc(100% - 72px)); margin-inline: auto; }
+:focus-visible { outline: 3px solid #4685e6; outline-offset: 4px; }
+.skip-link { position: absolute; z-index: 2; top: 12px; left: 18px; padding: 8px; background: var(--paper); }
+.skip-link:not(:focus) { clip-path: inset(50%); }
+
+/* 2. 首屏：活动信息和海报在宽屏并排。 */
+.site-header, .hero { color: var(--paper); background: var(--night); }
+.header-row { min-height: 79px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 750; text-decoration: none; white-space: nowrap; }
+.brand small { color: #c7c1bb; font-size: 13px; font-weight: 400; }
+.brand-icon { display: inline-block; width: 23px; height: 18px; border: 2px solid var(--orange); border-radius: 4px; transform: rotate(-8deg); }
+nav { display: flex; gap: 21px; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.hero-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(30px, 6vw, 94px); padding-block: 47px 73px; }
+h1 { font-size: clamp(43px, 6.15vw, 86px); font-weight: 820; line-height: 1.1; letter-spacing: -.045em; }
+.hero-intro { margin-top: 20px; max-width: 22em; color: #dfd7cb; font-size: 17px; }
+.event-facts { display: grid; gap: 8px; margin-block: 24px 23px; }
+.event-facts div { display: grid; grid-template-columns: 3em 1fr; gap: 6px; }
+.event-facts dt { color: #e5a795; }
+.event-facts dd { font-weight: 650; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 20px; min-height: 48px; border: 0; border-radius: 6px; padding: 9px 17px; text-decoration: none; font-weight: 750; cursor: pointer; }
+.button:hover { text-decoration: underline; }
+.button-orange { background: var(--orange); color: #241a19; }
+.button-dark { color: var(--paper); background: var(--night); }
+
+/* 3. 海报里的太阳、山和座位都是 CSS 形状。 */
+.poster { overflow: hidden; padding: clamp(15px, 3vw, 34px); border-radius: 9px; color: #282120; background: var(--orange); }
+.poster-top, .poster-bottom { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-weight: 720; }
+.poster-top { padding-bottom: 9px; font-size: 14px; }
+.poster-frame { position: relative; padding: 5% 7% 11%; background: #24283a; border-radius: 7px; }
+.poster-screen { position: relative; overflow: hidden; aspect-ratio: 1.93; background: #f3bd90; border-radius: 2px; }
+.sun { position: absolute; top: 14%; left: 55%; width: 22%; aspect-ratio: 1; background: #ffedcf; border-radius: 50%; }
+.hill { position: absolute; width: 100%; height: 72%; bottom: 0; background: #bd695d; clip-path: polygon(0 52%, 17% 12%, 30% 34%, 47% 65%, 67% 32%, 84% 46%, 100% 20%, 100% 100%, 0 100%); }
+.hill-front { height: 50%; background: #5d4050; clip-path: polygon(0 40%, 18% 74%, 37% 43%, 57% 79%, 76% 26%, 91% 42%, 100% 13%, 100% 100%, 0 100%); }
+.seat-row { position: absolute; inset: auto 8% 4% 8%; display: flex; justify-content: space-between; gap: 5%; }
+.seat-row i { flex: 1; height: clamp(14px, 3vw, 33px); border-radius: 18px 18px 5px 5px; background: #4d4d65; border: 1px solid #767587; }
+.poster-bottom { padding-top: 9px; }
+.poster-bottom strong { font-size: clamp(28px, 5vw, 58px); line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+
+/* 4. 详情和回顾。时间固定一列，文字占剩余空间。 */
+h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.15; letter-spacing: -.035em; }
+h3 { font-size: 20px; line-height: 1.4; }
+.schedule { display: grid; grid-template-columns: 1fr 1.45fr; gap: 30px; padding-block: 74px 70px; }
+.section-intro p, .section-heading p, .timeline p, .highlight p, .registration p { color: var(--muted); }
+.section-intro p { margin-top: 11px; }
+.timeline { padding: 0; list-style: none; }
+.timeline li { display: grid; grid-template-columns: 75px 1fr; gap: 12px; border-top: 1px solid var(--line); padding-block: 14px; }
+.timeline li:last-child { border-bottom: 1px solid var(--line); }
+.timeline time { font-size: 20px; font-weight: 740; font-variant-numeric: tabular-nums; color: #8f3d30; }
+.timeline p, .highlight p { margin-top: 4px; }
+.section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 16px; margin-bottom: 21px; }
+.highlight-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.highlight { overflow: hidden; border: 1px solid var(--line); border-radius: 9px; }
+.highlight-caption { padding: 17px 20px 19px; }
+.highlight-art { overflow: hidden; position: relative; aspect-ratio: 2.05; }
+.outdoor { background: #324b4c; }
+.outdoor-moon { position: absolute; top: 12%; right: 16%; width: 13%; aspect-ratio: 1; border-radius: 50%; background: #e8c884; }
+.outdoor-screen { position: absolute; z-index: 1; inset: 26% 30% 27%; border: 7px solid #263634; border-radius: 4px; background: #e4d4ac; }
+.outdoor-ground { position: absolute; inset: 59% -10% -30%; border-radius: 48%; background: #759183; }
+.workshop { background: #e2b98a; }
+.film-reel { position: absolute; z-index: 1; left: 35%; top: 14%; width: 29%; aspect-ratio: 1; border: 9px solid #654754; border-radius: 50%; background: radial-gradient(circle at 28% 35%, #654754 0 11%, transparent 12%), radial-gradient(circle at 71% 36%, #654754 0 11%, transparent 12%), radial-gradient(circle at 49% 73%, #654754 0 11%, transparent 12%), #f3d7ae; }
+.film-tail { position: absolute; left: 48%; top: 62%; width: 45%; height: 20%; background: #654754; transform: rotate(-12deg); border-radius: 0 50% 28% 0; }
+
+/* 5. 报名区域、原生弹窗与手机布局。 */
+.registration { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; justify-content: space-between; margin-top: 60px; padding: clamp(20px, 5vw, 43px); border-radius: 9px; background: #f1ddc8; }
+.registration p { margin-top: 8px; }
+.footer { display: flex; justify-content: space-between; gap: 12px; padding-block: 23px; color: var(--muted); font-size: 14px; }
+dialog { width: min(430px, calc(100% - 36px)); padding: 25px; border: 0; border-radius: 9px; color: var(--ink); background: var(--paper); }
+dialog::backdrop { background: #15171dd2; }
+dialog h2 { font-size: 28px; }
+dialog p { margin-block: 12px 20px; }
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 36px); }
+  .header-row { min-height: 65px; }
+  .brand { gap: 6px; }
+  .brand small { display: none; }
+  nav { gap: 11px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 24px; padding-block: 26px 30px; }
+  .hero-intro { margin-top: 14px; }
+  .event-facts { margin-block: 16px; gap: 6px; }
+  .event-facts dt, .event-facts dd { font-size: 14px; }
+  .schedule { grid-template-columns: 1fr; gap: 18px; padding-block: 43px; }
+  .timeline li { grid-template-columns: 58px 1fr; }
+  .highlight-grid { grid-template-columns: 1fr; gap: 15px; }
+  .registration { margin-top: 35px; }
+}

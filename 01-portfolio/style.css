@@ -1,0 +1,160 @@
+/* 1. 页面配色和通用设置。暗色主题替换同一组颜色变量。 */
+:root {
+  color-scheme: light;
+  --background: #f8f9fc;
+  --text: #1a2440;
+  --muted: #4c5872;
+  --line: #d8deea;
+  --surface: #fff;
+  --accent: #2549cb;
+  --on-accent: #fff;
+  --contact: #e9eefc;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #141a2b;
+  --text: #f0f3ff;
+  --muted: #b9c5e0;
+  --line: #414e70;
+  --surface: #202940;
+  --accent: #adc0ff;
+  --on-accent: #152450;
+  --contact: #243354;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-underline-offset: .25em; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.wrap { width: min(1100px, calc(100% - 64px)); margin-inline: auto; }
+.skip-link { position: absolute; top: 12px; left: 20px; padding: 8px 12px; background: var(--surface); }
+.skip-link:not(:focus) { clip-path: inset(50%); }
+
+/* 2. 页眉、首页文字与主要入口。 */
+.site-header { min-height: 81px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 750; }
+.brand-mark { width: 28px; height: 28px; position: relative; border-radius: 7px; background: var(--accent); }
+.brand-mark::before { content: ""; position: absolute; inset: 7px 6px; border: 1px solid var(--on-accent); border-top-width: 3px; border-radius: 2px; }
+nav { display: flex; gap: clamp(13px, 3vw, 34px); }
+nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--muted); }
+nav a:hover, .button:hover { text-decoration: underline; }
+.theme-button {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--surface);
+  cursor: pointer;
+}
+.theme-button:hover { color: var(--accent); }
+.intro { display: grid; grid-template-columns: 1fr 1.18fr; align-items: center; gap: 44px; padding-block: 58px 88px; }
+h1 { font-size: clamp(43px, 6.6vw, 88px); line-height: 1.1; letter-spacing: -.04em; font-weight: 790; }
+.intro p { max-width: 330px; margin-top: 25px; font-size: 17px; color: var(--muted); }
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 48px;
+  margin-top: 24px;
+  padding: 9px 17px;
+  border-radius: 8px;
+  color: var(--on-accent);
+  background: var(--accent);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+/* 3. 原创的两种屏幕版式示意。百分比让画面随容器缩放。 */
+.hero-art { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.32; border-radius: 16px; background: #2645c7; }
+.hero-art::before {
+  content: "";
+  position: absolute;
+  width: 90%;
+  aspect-ratio: 1;
+  top: -37%;
+  right: -21%;
+  border-radius: 50%;
+  border: 1px solid #91a7ff;
+  box-shadow: 0 0 0 26px #3151ce, 0 0 0 27px #7891f0, 0 0 0 55px #3151ce, 0 0 0 56px #7891f0;
+}
+.hero-desktop, .hero-phone { position: absolute; background: #fff; color: #243363; box-shadow: 0 16px 40px #10255a45; }
+.hero-desktop { width: 72%; top: 20%; left: 10%; border-radius: 9px; overflow: hidden; }
+.window-bar { display: flex; gap: 4px; background: #e7edfc; padding: 9px 11px; }
+.window-bar span { width: 5px; height: 5px; background: #6880d1; border-radius: 50%; }
+.mock-content { display: flex; align-items: center; justify-content: space-between; gap: 10%; padding: 12% 9%; }
+.mock-copy strong { display: block; font-size: clamp(15px, 2.8vw, 34px); line-height: 1.13; }
+.mock-copy span { display: block; width: 86%; height: 3px; border-radius: 3px; margin-top: 6px; background: #96a9e3; }
+.mock-copy span:last-child { width: 57%; }
+.mock-shape { width: 46%; aspect-ratio: 1; border-radius: 52% 52% 12% 52%; background: #c2d1ff; position: relative; }
+.mock-shape::after { content: ""; position: absolute; inset: 23%; transform: rotate(-31deg); border-radius: 50%; border: 1px solid #4564d6; }
+.hero-phone { width: 26%; top: 34%; right: 9%; padding: 3% 3.2% 6%; border: 3px solid #a7b9fa; border-radius: 15px; }
+.hero-phone .mock-shape { width: 100%; margin-block: 12% 16%; }
+.hero-phone .mock-copy strong { font-size: clamp(10px, 1.7vw, 18px); }
+.phone-notch { width: 30%; height: 3px; background: #9daee1; margin-inline: auto; border-radius: 3px; }
+
+/* 4. 作品：大卡横跨两个网格列，其余各占一列。 */
+.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 23px; }
+h2 { font-size: clamp(27px, 4vw, 41px); line-height: 1.2; letter-spacing: -.025em; }
+.section-heading p, .project p, .contact p, .contact-email span, .site-footer { color: var(--muted); }
+.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.project { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.project.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.5fr 1fr; }
+.project-copy { padding: clamp(18px, 3vw, 32px); }
+.featured .project-copy { align-self: center; }
+.project h3 { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.25; margin-bottom: 9px; }
+.project-art { display: grid; place-items: center; aspect-ratio: 1.85; overflow: hidden; }
+.art-portfolio { background: #dbe4ff; }
+.portfolio-window { width: 76%; max-width: 425px; overflow: hidden; border-radius: 8px; background: #223477; color: #fff; }
+.portfolio-cover { display: flex; align-items: center; justify-content: space-between; gap: 8%; padding: 9% 10%; }
+.portfolio-cover small { display: block; color: #d0dbff; margin-bottom: 7px; }
+.portfolio-cover b { font-size: clamp(18px, 3vw, 36px); line-height: 1.2; }
+.cover-shape { width: 30%; aspect-ratio: 1; border: 1px solid #a8baff; transform: rotate(-15deg); border-radius: 50% 50% 0 50%; }
+.cover-shape i { display: block; margin: 15%; height: 70%; border: 1px solid #a8baff; border-radius: inherit; }
+.art-event { background: #e7e0f7; }
+.event-poster { position: relative; overflow: hidden; width: 73%; padding: 6% 8%; background: #342958; color: #f4ecff; }
+.event-poster span { display: block; font-size: 13px; margin-bottom: 8px; }
+.event-poster b { position: relative; z-index: 1; display: block; font-size: clamp(22px, 4vw, 44px); line-height: 1.04; }
+.event-moon { position: absolute; width: 39%; aspect-ratio: 1; top: 27%; right: 9%; border: 1px solid #e2d1ff; border-radius: 50%; box-shadow: 9px -8px 0 #a990db; }
+.art-shop { background: #f1e1cd; }
+.shop-sheet { width: 73%; padding: 5% 7%; color: #623d2e; background: #fff7e9; }
+.shop-sheet b { font-size: clamp(16px, 2.4vw, 27px); }
+.shop-products { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 5%; gap: 8%; text-align: center; font-size: 13px; }
+.shop-products i { display: block; height: auto; aspect-ratio: 1; margin-bottom: 3px; background: #a64e40; border-radius: 34% 45% 27% 40%; }
+.shop-products div:nth-child(2) i { background: #ba8354; }
+.shop-products div:nth-child(3) i { background: #7a7d4b; }
+
+/* 5. 联系方式和手机排版。 */
+.contact {
+  margin-top: 78px;
+  padding: clamp(24px, 5vw, 51px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  border-radius: 14px;
+  background: var(--contact);
+}
+.contact p { margin-top: 8px; }
+.contact-email span, .contact-email a { display: block; }
+.contact-email a { color: var(--accent); font-weight: 700; overflow-wrap: anywhere; }
+.site-footer { display: flex; justify-content: space-between; gap: 12px; padding-block: 22px; font-size: 14px; }
+
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 40px); }
+  .site-header { flex-wrap: wrap; gap: 2px 10px; padding-block: 9px 3px; }
+  .site-header nav { width: 100%; order: 1; gap: 22px; }
+  .intro { grid-template-columns: 1fr; gap: 29px; padding-block: 25px 51px; }
+  .intro p { margin-top: 16px; }
+  .button { margin-top: 17px; }
+  .section-heading { flex-direction: column; }
+  .project-grid, .project.featured { grid-template-columns: 1fr; }
+  .contact { margin-top: 51px; }
+}
